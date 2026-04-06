@@ -15,24 +15,14 @@ It leverages **Dilated Residual Convolutions** to capture long-range sequence de
 We recommend using Conda to manage the environment and dependencies.
 
 ### 1. Create Environment
-Create a clean Python 3.10 environment.
-
 ```bash
 conda create -n DeepGm6A python=3.10 -y
 conda activate DeepGm6A
 ```
 
-### 2. Install Biological Tools
-DeepGm6A relies on NCBI BLAST+ for homology search features. Installing via Conda is recommended to avoid version conflicts.
-
+### 2. Install Dependencies
 ```bash
 conda install -c conda-forge -c bioconda blast -y
-```
-
-### 3. Install DeepGm6A
-Clone the repository and install in editable mode.
-
-```bash
 git clone https://github.com/SDUT-Sysbio/DeepGmA.git
 cd DeepGmA
 pip install -e .
@@ -40,11 +30,18 @@ pip install -e .
 
 ---
 
-## 📖 Usage
+## 📖 Usage Guide
 
-### 1. Prediction (CLI)
+### 1. Training (Jupyter Notebooks)
 
-To predict m6A sites from a FASTA sequence:
+The complete training workflows, including data preprocessing and model optimization, are provided in the following interactive notebooks:
+
+* **Single-Species Training (Wheat):** [`data/Triticum_aestivum/Triticum_aestivum-DeepGm6A-mature.ipynb`](data/Triticum_aestivum/Triticum_aestivum-DeepGm6A-mature.ipynb)
+* **Multi-Species Mixed Training:** [`data/Multi-Plants/Multi-DeepGm6A-03-25.ipynb`](data/Multi-Plants/Multi-DeepGm6A-03-25.ipynb)
+
+### 2. Prediction (CLI)
+
+To perform inference using a pre-trained model:
 
 ```bash
 deepgm6a predict \
@@ -55,47 +52,25 @@ deepgm6a predict \
     --blast /path/to/blast_bin
 ```
 
-### 2. Training (CLI)
-
-To train a new model via command line:
-
-```bash
-python -m deepgm6a.train \
-    --data data/training_set.csv \
-    --out model/my_new_model.pt \
-    --epochs 50 \
-    --batch_size 64
-```
-
-### 3. Training with Notebooks (Step-by-Step)
-
-For detailed training workflows, we provide interactive Jupyter Notebooks:
-
-* **Single-Species Training (e.g., Wheat):** See [`data/Triticum_aestivum/Triticum_aestivum-DeepGm6A-mature.ipynb`](data/Triticum_aestivum/Triticum_aestivum-DeepGm6A-mature.ipynb)
-* **Multi-Species Mixed Training:** See [`data/Multi-Plants/Multi-DeepGm6A-03-25.ipynb`](data/Multi-Plants/Multi-DeepGm6A-03-25.ipynb)
-
 ---
 
 ## 📂 Project Structure
 
 ```text
 DeepGmA/
-├── deepgm6a/          # Source code (Architecture, Training, Inference)
+├── deepgm6a/          # Source code
 ├── model/             # Pre-trained model weights
-├── data/              # Genomic data and Training Notebooks
-│   ├── Triticum_aestivum/  # Wheat data and single-species notebook
-│   └── Multi-Plants/       # Mixed-species training notebook
+├── data/              # Datasets and Training Notebooks
+│   ├── Triticum_aestivum/  # Wheat training notebook & data
+│   └── Multi-Plants/       # Mixed training notebook & data
 ├── fig/               # Figures and visualizations
-├── env.yml            # Conda environment dependencies
-├── setup.py           # Installation script
-└── README.md          # This file
+├── env.yml            # Conda environment config
+└── README.md          # Project documentation
 ```
 
 ---
 
 ## 🔗 Citation
-
-If you use DeepGm6A in your research, please cite our paper:
 
 ```bibtex
 @article{DeepGm6A2026,
@@ -109,8 +84,6 @@ If you use DeepGm6A in your research, please cite our paper:
 ---
 
 ## 📧 Contact
-
-If you have any questions or run into issues, please contact:
 
 * **Author**: QianKun Liu
 * **Email**: dabaiyanglqk@163.com
