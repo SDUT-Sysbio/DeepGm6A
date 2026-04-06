@@ -86,7 +86,7 @@ DeepGmA/
 │   └── predict.py     # Inference logic
 ├── model/             # Pre-trained model weights
 ├── data/              # Example datasets and genomic data
-├── results/           # Output directory
+├── fig/               # Figures and visualizations
 ├── env.yml            # Conda environment dependencies
 ├── download.sh        # Script to download necessary datasets
 ├── setup_inference.sh # Environment setup script for inference
@@ -115,7 +115,7 @@ If you use DeepGm6A in your research, please cite our paper:
 
 If you have any questions or run into issues, please contact:
 
-* **Author**: Libo Jiang
+* **Author**: QianKun Liu
 * **Email**: dabaiyanglqk@163.com
 * **GitHub Issues**: https://github.com/SDUT-Sysbio/DeepGmA/issues
 
