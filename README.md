@@ -42,9 +42,9 @@ pip install -e .
 
 ## 📖 Usage
 
-### Prediction
+### 1. Prediction (CLI)
 
-To predict m6A sites from a FASTA sequence using a pre-trained model:
+To predict m6A sites from a FASTA sequence:
 
 ```bash
 deepgm6a predict \
@@ -55,16 +55,9 @@ deepgm6a predict \
     --blast /path/to/blast_bin
 ```
 
-**Arguments:**
-* `--fasta`: Path to the input RNA/DNA sequence file (FASTA format).
-* `--model`: Path to the trained model weights (located in `model/` directory).
-* `--out`: Path to save the prediction results (CSV format).
-* `--db`: Path to the BLAST database for homology features.
-* `--blast`: Path to the BLAST+ executable folder (e.g., inside your conda env bin).
+### 2. Training (CLI)
 
-### Training
-
-To train a new model on your own dataset:
+To train a new model via command line:
 
 ```bash
 python -m deepgm6a.train \
@@ -74,22 +67,26 @@ python -m deepgm6a.train \
     --batch_size 64
 ```
 
+### 3. Training with Notebooks (Step-by-Step)
+
+For detailed training workflows, we provide interactive Jupyter Notebooks:
+
+* **Single-Species Training (e.g., Wheat):** See [`data/Triticum_aestivum/Triticum_aestivum-DeepGm6A-mature.ipynb`](data/Triticum_aestivum/Triticum_aestivum-DeepGm6A-mature.ipynb)
+* **Multi-Species Mixed Training:** See [`data/Multi-Plants/Multi-DeepGm6A-03-25.ipynb`](data/Multi-Plants/Multi-DeepGm6A-03-25.ipynb)
+
 ---
 
 ## 📂 Project Structure
 
 ```text
 DeepGmA/
-├── deepgm6a/          # Source code
-│   ├── model.py       # Model architecture (Dilated ResNet)
-│   ├── train.py       # Training logic
-│   └── predict.py     # Inference logic
+├── deepgm6a/          # Source code (Architecture, Training, Inference)
 ├── model/             # Pre-trained model weights
-├── data/              # Example datasets and genomic data
+├── data/              # Genomic data and Training Notebooks
+│   ├── Triticum_aestivum/  # Wheat data and single-species notebook
+│   └── Multi-Plants/       # Mixed-species training notebook
 ├── fig/               # Figures and visualizations
 ├── env.yml            # Conda environment dependencies
-├── download.sh        # Script to download necessary datasets
-├── setup_inference.sh # Environment setup script for inference
 ├── setup.py           # Installation script
 └── README.md          # This file
 ```
