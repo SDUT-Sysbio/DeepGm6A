@@ -4,110 +4,93 @@
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-ee4c2c)](https://pytorch.org/)
 
-**DeepGm6A** is a state-of-the-art deep learning tool designed for the precise identification of N6-methyladenosine (m6A) sites in plant genomes (e.g., *Arabidopsis thaliana*, *Rice*, etc.).
+**DeepGm6A** is a state-of-the-art deep learning tool designed for the precise identification of N6-methyladenosine (m6A) sites in plant genomes (e.g., *Triticum aestivum*, *Zea mays*, *Diospyros kaki*).
 
-Unlike traditional methods (e.g., SRAMP), DeepGm6A leverages **Dilated Residual Convolutions** to capture long-range sequence dependencies and integrates **Multi-Instance Learning (MIL)** to handle isoform-level ambiguity, achieving superior performance in both precision and recall.
-
----
-
-## 🚀 Key Features
-
-* **Novel Architecture**: Replaces heavy Transformers with efficient Dilated Residual Conv1D blocks.
-* **High Accuracy**: Outperforms existing tools (e.g., deepSRAMP, BERMP) on benchmark plant datasets.
-* **User-Friendly**: Provides a simple command-line interface for both training and prediction.
-* **Cross-Species**: Pre-trained models available for multiple plant species.
+It leverages **Dilated Residual Convolutions** to capture long-range sequence dependencies and integrates **Multi-Instance Learning (MIL)**, outperforming traditional methods like SRAMP or deepSRAMP.
 
 ---
 
 ## 🛠️ Installation
 
-### Option 1: Install from Source (Recommended)
+We recommend using Conda to manage the environment and dependencies.
 
-This method ensures you have the latest version and all dependencies configured correctly via Conda.
+### 1. Create Environment
+Create a clean Python 3.10 environment.
 
 ```bash
-# 1. Clone the repository
-git clone https://github.com/DBYLqk/DeepGm6A.git
-cd DeepGm6A
-
-# 2. Create the environment using the provided config
-conda env create -f env.yml
-
-# 3. Activate the environment
+conda create -n DeepGm6A python=3.10 -y
 conda activate DeepGm6A
-
-# 4. Finalize installation
-pip install -e .
 ```
 
-### Option 2: Manual Installation
-
-If you prefer to manage dependencies yourself:
+### 2. Install Biological Tools
+DeepGm6A relies on NCBI BLAST+ for homology search features. Installing via Conda is recommended to avoid version conflicts.
 
 ```bash
-pip install torch pandas numpy scikit-learn tqdm joblib matplotlib seaborn
-pip install .
+conda install -c conda-forge -c bioconda blast -y
+```
+
+### 3. Install DeepGm6A
+Clone the repository and install in editable mode.
+
+```bash
+git clone https://github.com/SDUT-Sysbio/DeepGmA.git
+cd DeepGmA
+pip install -e .
 ```
 
 ---
 
 ## 📖 Usage
 
-DeepGm6A provides two main modes: `predict` (for identifying sites) and `train` (for building new models).
+### Prediction
 
-### 1. Prediction
-
-Predict m6A sites from a FASTA sequence using a pre-trained model.
+To predict m6A sites from a FASTA sequence using a pre-trained model:
 
 ```bash
 deepgm6a predict \
-    --fasta examples/test_seq.fa \
-    --model weights/arabidopsis_model.pt \
+    --fasta data/test_seq.fa \
+    --model model/Diospyros_kaki-mature-full.model \
     --out results/prediction.csv \
-    --db /path/to/blast_db \
+    --db data/db/your_blast_db \
     --blast /path/to/blast_bin
 ```
 
 **Arguments:**
 * `--fasta`: Path to the input RNA/DNA sequence file (FASTA format).
-* `--model`: Path to the trained model weights (check the `weights/` folder).
+* `--model`: Path to the trained model weights (located in `model/` directory).
 * `--out`: Path to save the prediction results (CSV format).
-* `--db`: (Optional) Path to BLAST database for homology search.
-* `--blast`: (Optional) Path to NCBI BLAST+ executables.
+* `--db`: Path to the BLAST database for homology features.
+* `--blast`: Path to the BLAST+ executable folder (e.g., inside your conda env bin).
 
-### 2. Training
+### Training
 
-Train a new DeepGm6A model on your own dataset.
+To train a new model on your own dataset:
 
 ```bash
 python -m deepgm6a.train \
     --data data/training_set.csv \
-    --out weights/my_new_model.pt \
+    --out model/my_new_model.pt \
     --epochs 50 \
     --batch_size 64
 ```
-
-**Arguments:**
-* `--data`: Path to the training data (CSV format with sequence and labels).
-* `--out`: Path to save the trained model.
-* `--epochs`: Number of training epochs (default: 30).
 
 ---
 
 ## 📂 Project Structure
 
 ```text
-DeepGm6A/
+DeepGmA/
 ├── deepgm6a/          # Source code
 │   ├── model.py       # Model architecture (Dilated ResNet)
 │   ├── train.py       # Training logic
-│   ├── predict.py     # Inference logic
-│   └── ...
-├── weights/           # Pre-trained models (e.g., Arabidopsis, Rice)
-├── data/              # Example datasets
-├── env.yml            # Conda environment configuration
+│   └── predict.py     # Inference logic
+├── model/             # Pre-trained model weights
+├── data/              # Example datasets and genomic data
+├── results/           # Output directory
+├── env.yml            # Conda environment dependencies
+├── download.sh        # Script to download necessary datasets
+├── setup_inference.sh # Environment setup script for inference
 ├── setup.py           # Installation script
-├── LICENSE            # MIT License
 └── README.md          # This file
 ```
 
@@ -119,12 +102,10 @@ If you use DeepGm6A in your research, please cite our paper:
 
 ```bibtex
 @article{DeepGm6A2026,
-  title={DeepGm6A: A Deep Learning Framework for Plant m6A Prediction},
-  author={Your Name and Collaborators},
-  journal={Journal Name (e.g., Bioinformatics)},
-  year={2026},
-  volume={xx},
-  pages={xx-xx}
+  title={Genome-encoded constraints shape condition-specific RNA m6A realization across plant lineages},
+  author={Jiang, Libo and others},
+  journal={aBIOTECH (Under Review)},
+  year={2026}
 }
 ```
 
@@ -132,12 +113,11 @@ If you use DeepGm6A in your research, please cite our paper:
 
 ## 📧 Contact
 
-If you have any questions or suggestions, please feel free to create an issue or contact:
+If you have any questions or run into issues, please contact:
 
-* **Author**: DBYLqk
+* **Author**: Libo Jiang
 * **Email**: dabaiyanglqk@163.com
-* **GitHub Issues**: [https://github.com/DBYLqk/DeepGm6A/issues](https://github.com/DBYLqk/DeepGm6A/issues)
+* **GitHub Issues**: https://github.com/SDUT-Sysbio/DeepGmA/issues
 
 ---
-
-**License**: This project is licensed under the MIT License.
+**License**: MIT License

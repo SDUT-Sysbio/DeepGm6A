@@ -109,8 +109,44 @@ def test_loop(dataloader, model, device, loss_fn, prefix="Test"):
         return test_loss, 0, 0, [], [], [], [], [], [], 0, {}
 
 # --- 主训练函数 ---
+# def train(model, loss_fn, optimizer, scheduler, train_dl, test_dl, epochs=15, device='cpu', accumulation_steps=1, save_path="best_model.pt"):
+#     best_acc = 0.0
+    
+#     print("="*80)
+#     print(f"{'Epoch':^10} | {'State':^10} | {'Metrics'}")
+#     print("="*80)
+    
+#     for t in range(epochs):
+#         # 1. 训练
+#         train_loop(train_dl, model, device, loss_fn, optimizer, scheduler, t, accumulation_steps)
+        
+#         # 2. 验证 (传入 prefix='Val')
+#         results = test_loop(test_dl, model, device, loss_fn, prefix=" Val ")
+#         report = results[-1]
+        
+#         if isinstance(report, dict) and 'accuracy' in report:
+#             current_acc = report['accuracy']
+            
+#             # 保存逻辑
+#             if current_acc > best_acc:
+#                 diff = current_acc - best_acc
+#                 best_acc = current_acc
+                
+#                 # 自动创建目录
+#                 save_dir = os.path.dirname(save_path)
+#                 if save_dir and not os.path.exists(save_dir):
+#                     os.makedirs(save_dir)
+                    
+#                 torch.save(model, save_path)
+#                 print(f"   > New Best Model- Saved to: {save_path}")
+#             else:
+#                 print(f"   > (Best Acc: {best_acc:.4f})")
+        
+#         print("-" * 80)
+
 def train(model, loss_fn, optimizer, scheduler, train_dl, test_dl, epochs=15, device='cpu', accumulation_steps=1, save_path="best_model.pt"):
-    best_acc = 0.0
+    # [修改点 1] 初始化最佳指标为 AUPRC，而不是 Accuracy
+    best_auprc = 0.0
     
     print("="*80)
     print(f"{'Epoch':^10} | {'State':^10} | {'Metrics'}")
@@ -121,26 +157,27 @@ def train(model, loss_fn, optimizer, scheduler, train_dl, test_dl, epochs=15, de
         train_loop(train_dl, model, device, loss_fn, optimizer, scheduler, t, accumulation_steps)
         
         # 2. 验证 (传入 prefix='Val')
+        # test_loop 返回值的顺序是: test_loss, aucc, auprcc, fpr, tpr, throc, prec, reca, thprc, mcc, report
         results = test_loop(test_dl, model, device, loss_fn, prefix=" Val ")
-        report = results[-1]
         
-        if isinstance(report, dict) and 'accuracy' in report:
-            current_acc = report['accuracy']
+        # [修改点 2] 获取 AUPRC (它在返回元组的第3个位置，索引是2)
+        current_auprc = results[2]
+        
+        # [修改点 3] 判断逻辑改为：如果当前 AUPRC 更高，则保存模型
+        if current_auprc > best_auprc:
+            diff = current_auprc - best_auprc
+            best_auprc = current_auprc
             
-            # 保存逻辑
-            if current_acc > best_acc:
-                diff = current_acc - best_acc
-                best_acc = current_acc
+            # 自动创建目录
+            save_dir = os.path.dirname(save_path)
+            if save_dir and not os.path.exists(save_dir):
+                os.makedirs(save_dir)
                 
-                # 自动创建目录
-                save_dir = os.path.dirname(save_path)
-                if save_dir and not os.path.exists(save_dir):
-                    os.makedirs(save_dir)
-                    
-                torch.save(model, save_path)
-                print(f"   > New Best Model- Saved to: {save_path}")
-            else:
-                print(f"   > (Best Acc: {best_acc:.4f})")
+            torch.save(model, save_path)
+            # [修改点 4] 打印信息更新为显示 AUPRC
+            print(f"   > New Best Model - Saved to: {save_path} (AUPRC: {best_auprc:.4f})")
+        else:
+            print(f"   > (Best AUPRC: {best_auprc:.4f})")
         
         print("-" * 80)
 
