@@ -37,7 +37,7 @@ pip install -e .
 The complete training workflows, including data preprocessing and model optimization, are provided in the following interactive notebooks:
 
 * **Single-Species Training (Wheat):** [`data/Triticum_aestivum/Triticum_aestivum-DeepGm6A-mature.ipynb`](data/Triticum_aestivum/Triticum_aestivum-DeepGm6A-mature.ipynb)
-* **Multi-Species Mixed Training:** [`data/Multi-Plants/Multi-DeepGm6A-03-25.ipynb`](data/Multi-Plants/Multi-DeepGm6A-03-25.ipynb)
+* **Multi-Species Mixed Training:** [`data/Multi-Plants/Multi-DeepGm6A-mature.ipynb`](data/Multi-Plants/Multi-DeepGm6A-03-25.ipynb)
 
 ### 2. Prediction (CLI)
 
