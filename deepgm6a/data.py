@@ -248,35 +248,27 @@ def keep_middle(arr):
 
 def genemb(seq, k, w, df, pos_label='m6a_pos'):
     fea = []
-    # 确保长度不为0，防止除以零
     length = float(len(seq)) if len(seq) > 0 else 1.0
     k = int(k)
-    # 生成以 k 为中心，长度为 2w+1 的坐标索引
     idx = np.arange(k-w, k+w+1).astype(float)
 
-    # 1. 相对全长的位置信息 (0~1)
     rel_pos = idx / length
     fea += [rel_pos]
 
-    # 获取 CDS 边界
     cds_info = df.get('cds', {0, 0})
     if not isinstance(cds_info, (set, list)) or len(cds_info) == 0:
         mincds, maxcds = 0.0, 0.0
     else:
         mincds, maxcds = float(min(cds_info)), float(max(cds_info))
 
-    # 2. 是否在 CDS 区域 (布尔转 0/1)
     fea += [(idx >= mincds) & (idx < maxcds)]
 
-    # 3. 距离起始/终止密码子的比例位置
     fea += [(idx - mincds) / length]
     fea += [(idx - maxcds) / length]
 
-    # 4. 剪接点特征
     splices = sorted(list(df.get('splice', [0, length])))
     fea += [np.isin(idx, splices)]
 
-    # 5. 外显子相关特征 (归一化到 0~1)
     tfea = [np.zeros(2*w+1) for _ in range(4)]
     n_exon = len(splices) - 1
     if n_exon > 0:
@@ -284,24 +276,18 @@ def genemb(seq, k, w, df, pos_label='m6a_pos'):
             l, r = splices[j], splices[j+1]
             cond = (idx >= l) & (idx < r)
             if np.any(cond):
-                tfea[0][cond] = (r - l) / length        # 外显子长度比例
-                tfea[1][cond] = j / float(n_exon)       # 外显子索引比例
-                tfea[2][cond] = (idx[cond] - l) / length # 距离外显子起点
-                tfea[3][cond] = (idx[cond] - r) / length # 距离外显子终点
+                tfea[0][cond] = (r - l) / length        
+                tfea[1][cond] = j / float(n_exon)       
+                tfea[2][cond] = (idx[cond] - l) / length 
+                tfea[3][cond] = (idx[cond] - r) / length 
     fea += tfea
 
-    # 6. 距离特征优化 (核心修改点)
-    # 原本直接填 200.0 会造成数值冲击。
-    # 现在改为：计算每个碱基距离中心位点(k)的物理偏移，并归一化。
-    # 这能帮助模型理解“局部环境”的地理重要性。
-    local_offset = np.abs(idx - k) / float(w) # 中心为0，两端为1
+    local_offset = np.abs(idx - k) / float(w) 
     fea += [local_offset]
-    
-    # 填充剩下的维度，保持量级在 1.0 左右
-    fea += [np.ones(2*w+1)]   # 代替原本的 200.0
-    fea += [np.zeros(2*w+1)]  # 保持 0.0
-    
-    # 最终形状为 (801, 12)
+
+    fea += [np.ones(2*w+1)]  
+    fea += [np.zeros(2*w+1)] 
+
     return np.array(fea).T
 
 def genm6a(seq, k, w, df, pos_label='m6a_pos', neg_label='m6a_neg'):

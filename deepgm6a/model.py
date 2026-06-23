@@ -3,7 +3,7 @@ from torch import nn
 import random
 from . import utils
 
-# --- 保留模块：注意力池化 (用于 DeepGm6A_Ensemble) ---
+
 class AttentionPool(nn.Module):
     def __init__(self, input_dim):
         super().__init__()
@@ -17,10 +17,8 @@ class AttentionPool(nn.Module):
         # x shape: [Batch, Time, Features]
         scores = self.attn(x) 
         weights = nn.functional.softmax(scores, dim=1)
-        # 加权求和: [Batch, Time, Feat] * [Batch, Time, 1] -> [Batch, Feat]
         return (x * weights).sum(dim=1), weights
 
-# --- 残差膨胀卷积块 (核心骨架) ---
 class ResBlock1d(nn.Module):
     def __init__(self, channels, kernel_size=3, dilation=1):
         super().__init__()
@@ -56,7 +54,6 @@ class DilatedStack(nn.Module):
         x = x.permute(0, 2, 1) 
         return x
 
-# --- 辅助模块 ---
 class Permute(nn.Module):
     def __init__(self, *order):
         super().__init__()
@@ -70,7 +67,6 @@ class Onehot(nn.Module):
     def forward(self, x):
         return nn.functional.one_hot(x.type(torch.long), num_classes=self.n).type(torch.float32)
 
-# --- [修改] 核心模型：DeepGm6A (原 SRAMP) ---
 class DeepGm6A(nn.Module):
     def __init__(self, mode='full', halfseqlen=400, oh=True):
         super().__init__()
@@ -80,14 +76,13 @@ class DeepGm6A(nn.Module):
         if oh: self.oh = Onehot(6)
         else: self.oh = oh
         
-        # === 核心架构：移除 Inception，使用标准卷积投影 ===
         self.conv_model = nn.Sequential(
             Permute(0, 2, 1),
-            # 1. 基础投影层
+
             nn.Conv1d(6, utils.conv_len, kernel_size=3, padding=1),
             nn.BatchNorm1d(utils.conv_len),
             nn.GELU(),
-            # 2. 卷积层
+
             nn.Conv1d(utils.conv_len, utils.conv_len, kernel_size=3, padding=1),
             nn.BatchNorm1d(utils.conv_len),
             nn.GELU(),
@@ -135,11 +130,9 @@ class DeepGm6A(nn.Module):
         
         return x[:, x.shape[1] // 2]
 
-# --- [修改] 多示例集成模型：DeepGm6A_Ensemble (原 MultiSRAMP) ---
 class DeepGm6A_Ensemble(nn.Module):
     def __init__(self, mode='full', halfseqlen=400, oh=True, base_model=None):
         super().__init__()
-        # [修改] 参数 sramp 改为 base_model，属性 self.sramp 改为 self.model
         if not base_model: 
             self.model = DeepGm6A(mode=mode, halfseqlen=halfseqlen, oh=oh)
         else: 
@@ -157,7 +150,6 @@ class DeepGm6A_Ensemble(nn.Module):
         x_flat = x.reshape(b * t, l)
         emb_flat = emb.reshape(b * t, l, e)
 
-        # [修改] 调用 self.model 而不是 self.sramp
         out_flat = self.model(x_flat, emb_flat, *args) 
         out = out_flat.view(b, t, -1) 
 
@@ -170,7 +162,6 @@ class TriLoss(nn.Module):
         super().__init__()
     
     def forward(self, x, y):
-        # x 是 logits，y 是标签
         return nn.functional.binary_cross_entropy_with_logits(x, y[:, -1:])
 
 sw = 2
@@ -244,3 +235,37 @@ class DPLoss(nn.Module):
     
     def forward(self, x, y):
         return self.loss(x, y[:, -1])
+    
+class BasicCNN(nn.Module):
+    def __init__(self, halfseqlen=400, oh=True):
+        super().__init__()
+        self.halfseqlen = halfseqlen
+        if oh: self.oh = Onehot(6)
+        else: self.oh = oh
+        
+        self.net = nn.Sequential(
+            Permute(0, 2, 1), 
+            nn.Conv1d(6, 64, kernel_size=7, padding=3),
+            nn.BatchNorm1d(64),
+            nn.ReLU(),
+            nn.MaxPool1d(2),
+            
+            nn.Conv1d(64, 128, kernel_size=5, padding=2),
+            nn.BatchNorm1d(128),
+            nn.ReLU(),
+            nn.AdaptiveMaxPool1d(1), 
+            Permute(0, 2, 1) 
+        )
+        
+        self.classifier = nn.Sequential(
+            nn.Dropout(0.3),
+            nn.Linear(128, 32),
+            nn.ReLU(),
+            nn.Linear(32, 2) 
+        )
+        
+    def forward(self, x, emb, *args):
+        if self.oh: x = self.oh(x)        
+        features = self.net(x)         
+        out = self.classifier(features[:, 0, :])         
+        return out

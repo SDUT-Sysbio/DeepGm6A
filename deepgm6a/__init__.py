@@ -22,7 +22,7 @@ parse_dict = {
     # }, 
     # 'train': {
     #     'help': 'train the model',
-    #     'func': train_gm6a, # [修改] 注释也改名
+    #     'func': train_gm6a,
     #     '--data': 'the path of preprocessed data',
     #     '--out': 'the path of trained model',
     # }, 
@@ -43,13 +43,13 @@ parse_dict = {
     # }, 
     # 'nanotrain': {
     #     'help': 'train the nanopore model',
-    #     'func': train_nano_gm6a, # [修改]
+    #     'func': train_nano_gm6a, 
     #     '--data': 'the path of preprocessed data',
     #     '--out': 'the path of trained model',
     # }, 
     # 'nanopred': {
     #     'help': 'predict the m6a sites using nanopore data',
-    #     'func': predict_nano_gm6a, # [修改]
+    #     'func': predict_nano_gm6a, 
     # },
 }
 

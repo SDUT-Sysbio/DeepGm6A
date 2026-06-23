@@ -11,13 +11,11 @@ latent = 64
 conv_len = 32
 emb_len = 12
 fea_len = 0
-# half_length = 500
+#Performing training with different window sizes, with half_length set to 200, this is for testing the 401nt window.
 half_length = 400
 length = 2 * half_length + 1
 max_t = 32
 
-# NANO_MODE = 'm6anet'
-# [修改点] 彻底移除 sramp 字样，确立 DeepGm6A 身份
 NANO_MODE = 'gm6a' 
 
 @contextlib.contextmanager

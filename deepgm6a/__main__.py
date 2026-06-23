@@ -16,7 +16,7 @@ parse_dict = {
     # }, 
     # 'train': {
     #     'help': 'train the model',
-    #     'func': train_gm6a,  # [修改] 即使是注释，也把 sramp 改掉了
+    #     'func': train_gm6a, 
     #     '--data': 'the path of preprocessed data',
     #     '--out': 'the path of trained model',
     # }, 
@@ -47,7 +47,6 @@ parse_dict = {
     # },
 }
 
-# [修改] 欢迎语彻底更新
 WELCOME = '''
 Welcome to DeepGm6A!
 ----------------------

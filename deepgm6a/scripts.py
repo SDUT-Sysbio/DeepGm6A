@@ -1,15 +1,6 @@
 import os
 from . import *
 
-
-
-
-
-
-
-
-
-
 def preprocess_data(args):
     print('preprocess')
     gtf = read_gtf(args.gtf)
