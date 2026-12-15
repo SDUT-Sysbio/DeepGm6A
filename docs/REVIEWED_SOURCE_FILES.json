@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "review_id": "arabidopsis-publication-v2",
+  "reviewed_github_commit": "2f129daff8f977b49879c89e8a9b9b3559978619",
+  "package_directory": "deepgm6a",
+  "package_files": {
+    "__init__.py": {
+      "role": "unchanged",
+      "working_sha256": "db243227b0109b562407fa420b3a249130d0eecc26be8a3e4ef125a69222218b",
+      "github_sha256": "db243227b0109b562407fa420b3a249130d0eecc26be8a3e4ef125a69222218b",
+      "reason": "The reviewed working and GitHub versions are byte-identical; retain the repository copy."
+    },
+    "__main__.py": {
+      "role": "unchanged",
+      "working_sha256": "49cd4f45cca0cc68fc3d27be7f725ab8bef7a6c7d8536755ba3738caf8f0af10",
+      "github_sha256": "49cd4f45cca0cc68fc3d27be7f725ab8bef7a6c7d8536755ba3738caf8f0af10",
+      "reason": "The reviewed working and GitHub versions are byte-identical; retain the repository copy."
+    },
+    "build_custom_db.py": {
+      "role": "unchanged",
+      "working_sha256": "6d6da2e282e028119da1b1d32fbbee388ea83ec284aca99c75b134a8ea0e2de9",
+      "github_sha256": "6d6da2e282e028119da1b1d32fbbee388ea83ec284aca99c75b134a8ea0e2de9",
+      "reason": "The reviewed working and GitHub versions are byte-identical; retain the repository copy."
+    },
+    "data.py": {
+      "role": "sync_working",
+      "working_sha256": "30f03d646d32a6026aaff871e0e667395573d85227c937f089bade461f2d8650",
+      "github_sha256": "516e3ecc553a11591629e66230512e179337f00cb0d571e4a39caa66baf34471",
+      "reason": "Install the reviewed working implementation after AST-preserving whitespace normalization. The working source remains unchanged.",
+      "publication_sha256": "40c45e22ccf5ae577728756186d1ae35a892c67ec96568faa714b43d18b26d2d",
+      "normalization": "Remove trailing spaces/tabs and retain one final newline; require an identical Python AST including docstring values."
+    },
+    "inference-Copy1.py": {
+      "role": "unchanged",
+      "working_sha256": "0fab2219568496b69a55254a87673f389e2436e6c41dff818c8238f7d0b90046",
+      "github_sha256": "0fab2219568496b69a55254a87673f389e2436e6c41dff818c8238f7d0b90046",
+      "reason": "The reviewed working and GitHub versions are byte-identical; retain the repository copy."
+    },
+    "inference.py": {
+      "role": "unchanged",
+      "working_sha256": "6c2c7f2c47d0850a0ecf0506ad309004cd440d0fed25f601b086e3b9b0bea0aa",
+      "github_sha256": "6c2c7f2c47d0850a0ecf0506ad309004cd440d0fed25f601b086e3b9b0bea0aa",
+      "reason": "The reviewed working and GitHub versions are byte-identical; retain the repository copy."
+    },
+    "make_mature_from_peaks.py": {
+      "role": "source_only_excluded",
+      "working_sha256": "c982befa9043419f5dcc92a97476e6ec6bf0d7849c44a410469f760f0c384204",
+      "github_sha256": null,
+      "reason": "Historical standalone builder; no package entry point imports it. Its negative-strand reconstruction is superseded by the corrected v3 builder. Keep the working copy unchanged; do not publish it as a package module."
+    },
+    "model.py": {
+      "role": "sync_working",
+      "working_sha256": "d3851362b12a83c73514910a73e35f2f59c69219f5d27c8863185a37b7d2b260",
+      "github_sha256": "718c49b47c950bae50961a16efd984acdb64f9afbb868124c13bec1196791d4d",
+      "reason": "Install the reviewed working implementation after AST-preserving whitespace normalization. The working source remains unchanged.",
+      "publication_sha256": "5cccd5f27be373ea94029c0c7c56b1fbb26df1b7c2b8890f5ef2ef056a242017",
+      "normalization": "Remove trailing spaces/tabs and retain one final newline; require an identical Python AST including docstring values."
+    },
+    "nano.py": {
+      "role": "unchanged",
+      "working_sha256": "27470744c3c4efbbe044fd50942827df21295a439dd167a625a78c30525237d8",
+      "github_sha256": "27470744c3c4efbbe044fd50942827df21295a439dd167a625a78c30525237d8",
+      "reason": "The reviewed working and GitHub versions are byte-identical; retain the repository copy."
+    },
+    "nanoprep.py": {
+      "role": "unchanged",
+      "working_sha256": "b4ba823075afc33eb131279e4bbc11f152f3971b741de2e8e8ac2c515a0cfb97",
+      "github_sha256": "b4ba823075afc33eb131279e4bbc11f152f3971b741de2e8e8ac2c515a0cfb97",
+      "reason": "The reviewed working and GitHub versions are byte-identical; retain the repository copy."
+    },
+    "preprocess.py": {
+      "role": "sync_working",
+      "working_sha256": "866356f522792e62054809f25fa935f380bf8cdd5224b07001c0a24943afd958",
+      "github_sha256": "7d30feb9d40ac2acd7be913c78d43d16ed07422e660bf0f81eb59f4cf2a73fca",
+      "reason": "Install the reviewed working implementation after AST-preserving whitespace normalization. The working source remains unchanged.",
+      "publication_sha256": "64fe2e1085f98bfcf47661a4e69aa38af2b0c73d58de8fbd96eec63fca2f5567",
+      "normalization": "Remove trailing spaces/tabs and retain one final newline; require an identical Python AST including docstring values."
+    },
+    "scripts.py": {
+      "role": "unchanged",
+      "working_sha256": "e64f818580e4eacda7bf4fe3fd7433a02e2335ae152712d097418e87d3b700c4",
+      "github_sha256": "e64f818580e4eacda7bf4fe3fd7433a02e2335ae152712d097418e87d3b700c4",
+      "reason": "The reviewed working and GitHub versions are byte-identical; retain the repository copy."
+    },
+    "train.py": {
+      "role": "sync_working",
+      "working_sha256": "755032bcbd3927bbd0ab5e2117ef41e041529cdf43f9a7365f235f2e5206377b",
+      "github_sha256": "3bdc3713e90ba1984a6108eed3ab4c57d5325af41a14e7d2215a8aafe777d49f",
+      "reason": "Install the reviewed working implementation after AST-preserving whitespace normalization. The working source remains unchanged.",
+      "publication_sha256": "33fe0a6f4df3c8f6e65d7d9cbc51c87a25126321e435462124372e349eacad08",
+      "normalization": "Remove trailing spaces/tabs and retain one final newline; require an identical Python AST including docstring values."
+    },
+    "utils.py": {
+      "role": "sync_working",
+      "working_sha256": "d5d976cb38cd05325c481d06337cecb5d0335430c4bc080e1208fd37d54ab9b2",
+      "github_sha256": "d5d976cb38cd05325c481d06337cecb5d0335430c4bc080e1208fd37d54ab9b2",
+      "reason": "Install the reviewed working implementation after AST-preserving whitespace normalization. The working source remains unchanged.",
+      "publication_sha256": "e7cd5fe1d461e80aba38f3413cbb0411e3f4dbcf9e28f30679277558b5c53abb",
+      "normalization": "Remove trailing spaces/tabs and retain one final newline; require an identical Python AST including docstring values."
+    }
+  },
+  "required_repository_files": {
+    "scripts/preprocessing/make_mature_from_peaks_Revise-v3.py": {
+      "role": "required_public_builder",
+      "sha256": "394ec07724079bc3f4b1067cebd9690b32ab5811cc4546215e3d07677de2cb6b",
+      "reason": "The reviewed corrected v3 builder already copied into the publication repository."
+    }
+  },
+  "scope": "Hashes bind installation to the uploaded source snapshot. This manifest records code identity and publication roles; it does not certify model results."
+}

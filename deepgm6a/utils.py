@@ -16,7 +16,7 @@ half_length = 400
 length = 2 * half_length + 1
 max_t = 32
 
-NANO_MODE = 'gm6a' 
+NANO_MODE = 'gm6a'
 
 @contextlib.contextmanager
 def tqdm_joblib(tqdm_object):

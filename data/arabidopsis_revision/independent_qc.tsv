@@ -1,0 +1,15 @@
+metric	value
+status	PASS
+errors	0
+genome_base_mismatch	0
+minus_multi_exon_transcripts	21477
+minus_multi_output_rows_checked	386284
+minus_multi_correct_equals_legacy	0
+positive_candidates	213822
+negative_candidates	1204846
+margin_excluded	215652
+expected_sampled_negative_rows	585032
+actual_negative_rows	585032
+total_rows	798854
+train_test_transcript_overlap	0
+label_conflicts	0

@@ -91,3 +91,21 @@ DeepGmA/
 
 ---
 **License**: MIT License
+
+<!-- arabidopsis-revision:start -->
+## Arabidopsis revision: homology-aware five-fold evaluation
+
+The revision workflow starts from the complete corrected mature v3 CSV
+candidate pool. This pool retains the documented upstream margin exclusion
+and distal-negative sampling. Homology components define the five outer test
+folds; additional site balancing is applied to training subsets only.
+
+- [Build or verify MMseqs2 components](notebooks/01_Arabidopsis_MMseqs80_Components.ipynb)
+- [Train and evaluate the three modes](notebooks/02_Arabidopsis_HomologyCV5_Training.ipynb)
+- [Configuration, methods, and output files](docs/ARABIDOPSIS_REVISION.md)
+
+The training notebook evaluates Full, Sequence-only, and Position-only modes
+on the same folds and exports per-fold scores, five-fold means, and sample
+standard deviations for plotting. Fold standard deviations describe variation
+across test folds; they are not confidence intervals or biological replicates.
+<!-- arabidopsis-revision:end -->
