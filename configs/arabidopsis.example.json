@@ -1,0 +1,8 @@
+{
+  "reference_dir": "reference/arabidopsis",
+  "mature_dir": "data/arabidopsis_revision",
+  "homology_dir": "results/revision_2026/homology",
+  "work_dir": "../DeepGm6A_revision_outputs/arabidopsis",
+  "mmseqs_bin": "mmseqs",
+  "mmseqs_threads": 8
+}

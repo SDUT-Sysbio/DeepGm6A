@@ -1,0 +1,23 @@
+{
+  "sop_validation": "PASS",
+  "counts": {
+    "all_DRACH": 1634320,
+    "peak_positive": 213822,
+    "margin_excluded": 215652,
+    "eligible_distal_negative": 1204846,
+    "sampled_negative": 585032
+  },
+  "bed_paths": {
+    "forward": "/root/autodl-tmp/20260917-Revise-v2/NiNanJie/final_peaks/Arabidopsis_fwd_2of3.bed",
+    "reverse": "/root/autodl-tmp/20260917-Revise-v2/NiNanJie/final_peaks/Arabidopsis_rev_2of3.bed"
+  },
+  "mature_csv": [
+    "/root/autodl-tmp/20260917-Revise-v2/NiNanJie/mature_corrected_v3/Arabidopsis_mature_train.csv",
+    "/root/autodl-tmp/20260917-Revise-v2/NiNanJie/mature_corrected_v3/Arabidopsis_mature_test.csv"
+  ],
+  "slop": 50,
+  "margin": 500,
+  "negatives_per_positive_max": 10,
+  "statistical_unit": "transcript-DRACH occurrence, not unique genomic sites",
+  "note": "sampled_negative is a subset of eligible_distal_negative"
+}
